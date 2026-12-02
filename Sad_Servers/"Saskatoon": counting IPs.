@@ -1,0 +1,111 @@
+# Q2: Saskatoon — Counting IPs
+
+**Scenario:** "Saskatoon": counting IPs.
+
+**Level:** Easy
+
+**Type:** Do
+
+**Tags:** Bash, Realistic Interviews
+
+**Description:** A web server access log is available at `/home/admin/access.log`. Each line represents an HTTP request, and the requester's IP address is stored in the first column. Find the IP address that has made the most requests and write it into `/home/admin/highestip.txt`.
+
+**Root (sudo) Access:** True
+
+**Test:** The SHA1 checksum of the IP address in `/home/admin/highestip.txt` must match `6ef426c40652babc0d081d438b9f353709008e93`. The correct IP appears 482 times in the access log.
+
+**Time to Solve:** 15 minutes.
+
+---
+
+## SOLUTION:
+
+**STEP 1: Inspect the access log**
+
+```bash
+less /home/admin/access.log
+```
+
+-> `less`: Opens a file for reading, allowing us to navigate through its contents.
+
+-> `/home/admin/access.log`: The location of the web server access log.
+
+-> Observed that each line contains an HTTP request, with the IP address in the first column.
+
+**STEP 2: Extract IP addresses and count their occurrences**
+
+```bash
+awk '{print $1}' /home/admin/access.log | sort | uniq -c | sort -nr | head
+```
+
+-> `awk '{print $1}'`: Extracts the first column from every line, which contains the requester's IP address.
+
+-> `|`: Pipe operator; passes the output of one command as input to the next command.
+
+-> `sort`: Sorts the IP addresses so that identical addresses appear together.
+
+-> `uniq -c`: Counts consecutive duplicate IP addresses. The `-c` option displays the occurrence count alongside each IP.
+
+-> `sort -nr`: Sorts the results numerically in reverse order, placing the highest request count first.
+
+-> `head`: Displays the first 10 results.
+
+**Output:**
+
+```text
+482 66.249.73.135
+364 46.105.14.53
+357 130.237.218.86
+273 75.97.9.59
+113 50.16.19.13
+```
+
+-> The first entry shows that `66.249.73.135` has made 482 requests, which is the highest count.
+
+**STEP 3: Save the highest-request IP address**
+
+```bash
+echo "66.249.73.135" > /home/admin/highestip.txt
+```
+
+-> `echo`: Prints the specified text.
+
+-> `>`: Redirects the output into a file, replacing its existing contents if present.
+
+-> `/home/admin/highestip.txt`: The required output file.
+
+-> Saved the IP address `66.249.73.135` into the specified file.
+
+**STEP 4: Verify the IP address**
+
+```bash
+grep -c -F -f /home/admin/highestip.txt /home/admin/access.log
+```
+
+-> `grep`: Searches for matching text in a file.
+
+-> `-c`: Counts the matching lines instead of displaying them.
+
+-> `-F`: Treats the search pattern as a fixed string rather than a regular expression.
+
+-> `-f`: Reads the search pattern from the specified file (`highestip.txt`).
+
+-> `/home/admin/access.log`: The file in which we count occurrences.
+
+**Expected Output:**
+
+```text
+482
+```
+
+This confirms that the selected IP address appears 482 times in the access log.
+
+---
+
+**Final Answer:**
+
+```text
+66.249.73.135
+```
+
+**Result:** Challenge solved successfully.
