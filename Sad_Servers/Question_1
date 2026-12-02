@@ -1,0 +1,38 @@
+Q1:
+Scenario: "Saint John": what is writing to this log file?
+
+Level: Easy
+
+Description: A developer created a testing program that is continuously writing to a log file /var/log/bad.log and filling up disk. You can check for example with tail -f /var/log/bad.log.
+This program is no longer needed. Find it and terminate it. Do not delete the log file.
+
+Test: The log file size doesn't change (within a time interval bigger than the rate of change of the log file).
+
+The "Check My Solution" button runs the script /home/admin/agent/check.sh, which you can see and execute.
+
+Time to Solve: 10 minutes.
+
+OS: Debian 11
+
+Root (sudo) Access: Yes
+
+
+SOLUTION:
+STEP1:
+$tail -f /var/log/bad.log 
+->show the ending lines of the bad.log file.
+-f : follow the file, show lattests updates in the file.
+
+STEP2:
+$sudo lsof /var/log/bad.log
+->lsof list open files, which processes has the file bad.log open currently.
+
+STEP3:
+$ps -fp <PID>
+->ps: process status
+->-f: full format, give the complete information about the process.
+->-p: specify the PID 
+
+STEP4:
+$sudo kill 588
+->kill that process that is writing unnecessarily to the log file.
