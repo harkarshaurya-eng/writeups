@@ -1,0 +1,66 @@
+//Meow HTB lab for telnet 
+
+
+╭─{shaurya@blackarch ~}  
+╰─🔥 ❯ ping -c 4 10.129.154.48
+PING 10.129.154.48 (10.129.154.48) 56(84) bytes of data.
+64 bytes from 10.129.154.48: icmp_seq=1 ttl=63 time=250 ms
+64 bytes from 10.129.154.48: icmp_seq=2 ttl=63 time=290 ms
+64 bytes from 10.129.154.48: icmp_seq=3 ttl=63 time=299 ms
+^C
+--- 10.129.154.48 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 1999ms
+rtt min/avg/max/mdev = 249.967/279.466/298.894/21.205 ms
+
+╭─{shaurya@blackarch ~}  
+╰─🔥 ❯ telnet 10.129.154.48 23
+Trying 10.129.154.48...
+Connected to 10.129.154.48.
+Escape character is '^]'.
+
+  █  █         ▐▌     ▄█▄ █          ▄▄▄▄
+  █▄▄█ ▀▀█ █▀▀ ▐▌▄▀    █  █▀█ █▀█    █▌▄█ ▄▀▀▄ ▀▄▀
+  █  █ █▄█ █▄▄ ▐█▀▄    █  █ █ █▄▄    █▌▄█ ▀▄▄▀ █▀█
+
+
+Meow login: 
+Password: 
+
+Login incorrect
+Meow login: root
+Welcome to Ubuntu 20.04.2 LTS (GNU/Linux 5.4.0-77-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/advantage
+
+  System information as of Fri 04 Dec 2026 10:17:29 PM UTC
+
+  System load:           0.16
+  Usage of /:            41.7% of 7.75GB
+  Memory usage:          4%
+  Swap usage:            0%
+  Processes:             143
+  Users logged in:       0
+  IPv4 address for eth0: 10.129.154.48
+  IPv6 address for eth0: dead:beef::a0de:adff:fe9c:b32d
+
+ * Super-optimized for small spaces - read how we shrank the memory
+   footprint of MicroK8s to make it the smallest full K8s around.
+
+   https://ubuntu.com/blog/microk8s-memory-optimisation
+
+75 updates can be applied immediately.
+31 of these updates are standard security updates.
+To see these additional updates run: apt list --upgradable
+
+
+The list of available updates is more than a week old.
+To check for new updates run: sudo apt update
+
+Last login: Mon Sep  6 15:15:23 UTC 2021 from 10.10.14.18 on pts/0
+root@Meow:~# ls
+flag.txt  snap
+root@Meow:~# cat flag.txt 
+b40abdfe23665f766f9c61ecba8a4c19
+root@Meow:~# 
