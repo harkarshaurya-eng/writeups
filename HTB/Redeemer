@@ -1,0 +1,112 @@
+Hack The Box – Redeemer
+
+Difficulty: Very Easy
+OS: Linux
+Category: Redis Enumeration
+
+1. Reconnaissance
+
+Scan the target using Nmap:
+
+bash
+nmap -sC -sV 10.129.136.187
+
+
+Finding: Port 6379 (Redis) is open.
+
+Redis is an in-memory database that stores data using key-value pairs.
+
+2. Redis Enumeration
+
+Connect to the Redis server using redis-cli:
+
+bash
+redis-cli -h 10.129.136.187
+
+
+Check whether the Redis server is responding:
+
+redis
+PING
+
+
+Expected response:
+
+text
+PONG
+
+
+Finding: Successfully connected to the Redis server without requiring authentication.
+
+3. Enumerate Redis Server Information
+
+Retrieve information and statistics about the Redis server:
+
+redis
+INFO
+
+
+Check the available databases:
+
+redis
+INFO keyspace
+
+
+Finding: Discovered that Redis contains database db0.
+
+4. Select the Database
+
+Select database 0:
+
+redis
+SELECT 0
+
+
+Check the number of keys stored in the database:
+
+redis
+DBSIZE
+
+
+Finding: The database contains stored keys.
+
+5. Enumerate Keys
+
+List the available keys:
+
+redis
+KEYS *
+
+
+This command displays all keys in the currently selected database.
+
+Finding: Discovered a key containing the flag.
+
+Retrieve the value of the discovered key:
+
+redis
+GET <key>
+
+
+If the key has a different data type, use the corresponding Redis retrieval command.
+
+6. Retrieve the Flag
+
+Flag:
+
+text
+03e1d2b376c37ab3f5319922053953eb
+
+7. Key Takeaways
+Redis commonly uses TCP port 6379.
+redis-cli is the command-line utility used to interact with Redis.
+PING checks Redis connectivity.
+INFO retrieves Redis server information and statistics.
+INFO keyspace displays information about populated databases.
+SELECT 0 selects database 0.
+DBSIZE displays the number of keys in the current database.
+KEYS * lists all keys in the selected database.
+GET retrieves the value of a string key.
+TYPE identifies the data type of a Redis key.
+
+Result: Successfully connected to the Redis server, enumerated its database and retrieved the HTB Redeemer flag.
